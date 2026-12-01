@@ -5,7 +5,7 @@ argument-hint: "[loại văn bản, nội dung chính, người nhận, tài li�
 
 Soạn và kiểm tra: $ARGUMENTS
 
-1. Chọn skill: `bao-cao`, `de-xuat`, `ke-hoach`, `bien-ban`, `email-cong-so` (văn bản hành chính NĐ 30, hợp đồng, báo giá, content bán hàng → plugin chuyên sâu nếu đã cài, nếu không → gói `van-phong-mo-rong`).
+1. Chọn skill: `bao-cao`, `de-xuat`, `ke-hoach`, `bien-ban`, `email-cong-so` (văn bản hành chính NĐ 30, hợp đồng, báo giá, content bán hàng → dùng plugin chuyên sâu: hanhchinh-nhansu, phapche-hopdong, tron-bo-skill-sales-marketing).
 2. Soạn theo skill; thông tin thiếu → `[CẦN BỔ SUNG]`, không bịa.
 3. Agent `bien-tap-kiem-dinh` (hoặc skill `kiem-tra-loi-ai`) đối chiếu với tài liệu nguồn; sửa lỗi CHẶN/CẦN SỬA.
 4. `viet-nhu-nguoi` cho văn phong nếu cần – không đổi số liệu, tên, cam kết.

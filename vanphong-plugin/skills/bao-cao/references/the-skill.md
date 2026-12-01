@@ -113,5 +113,5 @@ Tiêu chí chung: không bịa (thiếu → `[CẦN BỔ SUNG]`), số liệu kh
 - **Ví dụ** "Rút bảng trong báo giá PDF ra Excel." · "Gộp 5 file PDF hồ sơ thành 1."
 - **Giới hạn** OCR cần `ocrmypdf` (hỏi trước khi cài); PDF có mật khẩu không xử lý.
 
-## Gói `van-phong-mo-rong`
-`cong-van`, `quyet-dinh`, `to-trinh`, `thong-bao`, `tro-ly-hop-dong`, `tro-ly-bao-gia`, `content-ban-hang` – dùng khi **không** cài plugin chuyên sâu tương ứng (HCNS, pháp chế, sales). Tiêu chí chung: đúng thể thức NĐ 30/2020 (`the-thuc-nd30.md`) với văn bản hành chính; số tiền bằng chữ khớp số (`doc_so.py`); căn cứ pháp lý ghi "kiểm tra văn bản hiện hành"; hợp đồng, quyết định kỷ luật/chấm dứt → khuyến nghị luật sư/người có thẩm quyền rà.
+## Đã xóa: gói `van-phong-mo-rong`
+`cong-van`, `quyet-dinh`, `to-trinh`, `thong-bao`, `tro-ly-hop-dong`, `tro-ly-bao-gia`, `content-ban-hang` trùng với plugin chuyên sâu (HCNS, pháp chế, sales) nên đã bị gỡ và xóa (01/12/2026). Dùng skill tương ứng của các plugin đó.

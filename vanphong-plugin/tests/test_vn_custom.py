@@ -107,10 +107,9 @@ def test_tcvn3():
 def test_cau_truc():
     print("test_cau_truc")
     mk = json.loads((GOC / ".claude-plugin/marketplace.json").read_text())
-    kiem("Marketplace có 2 plugin", [p["name"] for p in mk["plugins"]] == ["van-phong", "van-phong-mo-rong"], mk["plugins"])
-    lo = set(p.name for p in S.iterdir() if p.is_dir()) & set(p.name for p in (GOC / "mo-rong/skills").iterdir())
-    kiem("Không có skill nằm ở cả 2 plugin", not lo, lo)
-    kiem("Không có .mcp.json", not (GOC / ".mcp.json").exists() and not (GOC / "mo-rong/.mcp.json").exists())
+    kiem("Marketplace chỉ còn plugin van-phong (đã xóa gói mở rộng trùng lặp)",
+         [p["name"] for p in mk["plugins"]] == ["van-phong"] and not (GOC / "mo-rong").exists(), mk["plugins"])
+    kiem("Không có .mcp.json", not (GOC / ".mcp.json").exists())
     for a in sorted((GOC / "agents").glob("*.md")) if (GOC / "agents").exists() else []:
         tools = next((l for l in a.read_text(encoding="utf-8").splitlines() if l.startswith("tools:")), "")
         kiem(f"agent {a.stem}: không có Write/Edit", tools and "Write" not in tools and "Edit" not in tools, tools)

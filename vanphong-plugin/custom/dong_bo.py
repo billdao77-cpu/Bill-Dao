@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Đồng bộ bản vn-custom cho 2 plugin (skills/ và mo-rong/skills/): chép shared/*.md, doc_so.py theo quy tắc của
+"""Đồng bộ bản vn-custom cho plugin van-phong (skills/): chép shared/*.md, doc_so.py theo quy tắc của
 scripts/build.py upstream, và shared/scripts/an_toan.py vào mọi thư mục scripts/ – KHÔNG sinh lại marketplace, dist/, chatgpt/.
 Chạy từ gốc repo: python3 custom/dong_bo.py
 """
@@ -13,7 +13,7 @@ sys.path.insert(0, str(GOC / "scripts"))
 import build  # noqa: E402
 
 loi = []
-for thu_muc in (GOC / "skills", GOC / "mo-rong" / "skills"):
+for thu_muc in (GOC / "skills",):
     build.SKILLS = thu_muc
     build.dong_bo()
     for sk in sorted(p for p in thu_muc.iterdir() if p.is_dir()):
@@ -32,7 +32,7 @@ for thu_muc in (GOC / "skills", GOC / "mo-rong" / "skills"):
             if not (sk / ref).exists():
                 loi.append(f"{sk.name}: thiếu {ref}")
 print("Đã đồng bộ:", ", ".join(f"{d.parent.name if d.parent != GOC else ''}/{d.name}" for d in
-                               (GOC / "skills", GOC / "mo-rong" / "skills")))
+                               (GOC / "skills",)))
 if loi:
     print("LỖI:\n" + "\n".join("  - " + x for x in loi))
     raise SystemExit(1)
