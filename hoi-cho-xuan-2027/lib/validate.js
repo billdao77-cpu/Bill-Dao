@@ -8,8 +8,9 @@ export function chuanSdt(v) {
   return /^0[35789]\d{8}$/.test(s) || /^02\d{9}$/.test(s) ? s : null;
 }
 
+export const gianKhu = (k) => k.hang.flatMap((h) => h.gian);
 export const dsGian = (cfg) =>
-  cfg.khu.flatMap((k) => Array.from({ length: k.soGian }, (_, i) => k.ma + String(i + 1).padStart(2, '0')));
+  cfg.khu.flatMap(gianKhu);
 
 export function kiemTra(cfg, body) {
   const errors = {}, data = {};
@@ -44,8 +45,8 @@ export function kiemTra(cfg, body) {
 
   data.dungLua = body.dungLua;
   if (!['Có', 'Không'].includes(body.dungLua)) errors.dungLua = 'Vui lòng chọn Có hoặc Không.';
-  data.loaiKiot = body.loaiKiot || '';
-  if (data.loaiKiot && !cfg.loaiKiot.includes(data.loaiKiot)) errors.loaiKiot = 'Loại ki-ốt không hợp lệ.';
+  data.nganhHang = body.nganhHang;
+  if (!cfg.nganhHang.includes(body.nganhHang)) errors.nganhHang = 'Vui lòng chọn ngành hàng.';
 
   data.khu = body.khu;
   const khu = cfg.khu.find((k) => k.ma === body.khu);
@@ -54,10 +55,11 @@ export function kiemTra(cfg, body) {
   const tatCa = new Set(dsGian(cfg));
   data.gian = Array.isArray(body.gian) ? [...new Set(body.gian)].sort() : [];
   if (data.gian.some((g) => !tatCa.has(g))) errors.gian = 'Có gian không tồn tại trong sơ đồ.';
-  else if (khu && data.gian.some((g) => !g.startsWith(khu.ma))) errors.gian = 'Các gian phải cùng khu đã chọn.';
+  else if (khu && data.gian.some((g) => !gianKhu(khu).includes(g))) errors.gian = 'Các gian phải cùng khu đã chọn.';
 
   data.soLuong = data.gian.length || Number(body.soLuong);
   if (!Number.isInteger(data.soLuong) || data.soLuong < 1 || data.soLuong > cfg.soGianToiDa)
     errors.soLuong = `Mỗi đơn vị đăng ký từ 1 đến ${cfg.soGianToiDa} gian.`;
+  else if (khu && data.soLuong > gianKhu(khu).length) errors.soLuong = `Khu này chỉ có ${gianKhu(khu).length} gian.`;
   return { data, errors };
 }

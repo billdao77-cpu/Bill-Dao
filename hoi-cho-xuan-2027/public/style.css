@@ -96,3 +96,12 @@ dialog .hop{display:flex;gap:10px;align-items:center}
 h2+p{margin-top:12px;max-width:75ch}
 .tom .dy{flex-wrap:wrap}.tom .dy>span:not(.loi){flex:1}.tom .dy .loi{flex-basis:100%}
 @media(max-width:760px){.k .mo{min-height:0}}
+.dk>p{margin-top:12px}
+.bando{margin-top:22px}.bando svg{display:block;width:100%;height:auto;font:400 1.35px BVP,sans-serif}
+.bando text{text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.bando .d{font-weight:600;font-size:1.5px}.bando text[fill]{fill:#fff}
+.bando .san{fill:#e3f2dc;stroke:#6b9a5b;stroke-width:.12;stroke-dasharray:.8 .5}
+.g{cursor:pointer}.g rect{fill:#fff;stroke:var(--m);stroke-width:.22}.g.trong:hover rect{fill:#fff0cf}
+.g.chon rect{fill:var(--m)}.g.chon text{fill:#fff}.g.giu{cursor:default}.g.giu rect{fill:#d8cfce;stroke:#a99a99}.g.giu text{fill:#6b5857;text-decoration:line-through}
+.khu{grid-template-columns:repeat(2,minmax(0,1fr))}.k .mo{min-height:0}.mat{font-size:14.5px;margin-top:12px}
+.o{grid-template-columns:repeat(var(--c),minmax(0,1fr));margin-top:5px}
+@media(max-width:760px){.khu{grid-template-columns:minmax(0,1fr)}.o{grid-template-columns:repeat(min(var(--c),5),minmax(0,1fr))}.bando{pointer-events:none}.bando svg{font-size:1.9px}.bando .d{font-size:2px}}

@@ -2,6 +2,7 @@ export const $ = (id) => document.getElementById(id);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 export const tien = (n) => n.toLocaleString('vi-VN') + ' đồng';
 export const gio = (s) => new Date(s).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' });
+export const gianKhu = (k) => k.hang.flatMap((h) => h.gian);
 export const TRANG_THAI = { cho_duyet: 'Chờ duyệt', da_duyet: 'Đã duyệt', tu_choi: 'Từ chối', da_huy: 'Đã hủy' };
 
 export async function goi(method, url, body) {

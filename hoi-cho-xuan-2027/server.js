@@ -11,7 +11,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
 const TRANG_THAI = { cho_duyet: 'Chờ duyệt', da_duyet: 'Đã duyệt', tu_choi: 'Từ chối', da_huy: 'Đã hủy' };
 const GIU_CHO = ['cho_duyet', 'da_duyet'];
-const COT = ['tenDonVi', 'loaiHinh', 'maSoThue', 'nguoiLienHe', 'dienThoai', 'email', 'diaChi', 'khu', 'soLuong', 'sanPham', 'giayAttp', 'congSuat', 'dungLua', 'loaiKiot', 'yeuCau'];
+const COT = ['tenDonVi', 'loaiHinh', 'maSoThue', 'nguoiLienHe', 'dienThoai', 'email', 'diaChi', 'khu', 'soLuong', 'sanPham', 'giayAttp', 'congSuat', 'dungLua', 'nganhHang', 'yeuCau'];
 const PHIEN_MS = 12 * 3600e3;
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 
@@ -29,7 +29,7 @@ function moDb(file) {
       tenDonVi TEXT NOT NULL, loaiHinh TEXT NOT NULL, maSoThue TEXT NOT NULL,
       nguoiLienHe TEXT NOT NULL, dienThoai TEXT NOT NULL, email TEXT NOT NULL, diaChi TEXT NOT NULL,
       khu TEXT NOT NULL, soLuong INTEGER NOT NULL, sanPham TEXT NOT NULL, giayAttp TEXT NOT NULL,
-      congSuat INTEGER NOT NULL, dungLua TEXT NOT NULL, loaiKiot TEXT NOT NULL, yeuCau TEXT NOT NULL,
+      congSuat INTEGER NOT NULL, dungLua TEXT NOT NULL, nganhHang TEXT NOT NULL, yeuCau TEXT NOT NULL,
       trangThai TEXT NOT NULL DEFAULT 'cho_duyet', daNopPhi INTEGER NOT NULL DEFAULT 0,
       phanHoi TEXT NOT NULL DEFAULT '', ghiChu TEXT NOT NULL DEFAULT '',
       taoLuc TEXT NOT NULL, suaLuc TEXT NOT NULL
@@ -161,9 +161,9 @@ export function taoUngDung({ config, dataDir, adminPassword, trustProxy = false 
       ['Mã hồ sơ', 15, (r) => r.ma], ['Trạng thái', 12, (r) => TRANG_THAI[r.trangThai]], ['Đơn vị', 34, (r) => r.tenDonVi],
       ['Loại hình', 18, (r) => r.loaiHinh], ['Mã số thuế', 16, (r) => r.maSoThue], ['Người liên hệ', 22, (r) => r.nguoiLienHe],
       ['Điện thoại', 14, (r) => r.dienThoai], ['Email', 26, (r) => r.email], ['Địa chỉ', 36, (r) => r.diaChi],
-      ['Khu', 24, (r) => `${r.khu} - ${config.khu.find((k) => k.ma === r.khu)?.ten ?? ''}`], ['Số lượng gian', 13, (r) => r.soLuong],
-      ['Số gian', 16, (r) => r.gian.join(', ')], ['Sản phẩm', 40, (r) => r.sanPham], ['Giấy ATTP', 18, (r) => r.giayAttp],
-      ['Công suất điện (W)', 18, (r) => r.congSuat], ['Dùng lửa', 10, (r) => r.dungLua], ['Loại ki-ốt', 20, (r) => r.loaiKiot], ['Yêu cầu khác', 30, (r) => r.yeuCau], ['Tiền dịch vụ (đồng)', 14, (r) => r.phi ?? ''],
+      ['Khu', 24, (r) => config.khu.find((k) => k.ma === r.khu)?.ten ?? r.khu], ['Số lượng gian', 13, (r) => r.soLuong],
+      ['Số gian', 16, (r) => r.gian.join(', ')], ['Ngành hàng', 26, (r) => r.nganhHang], ['Sản phẩm', 40, (r) => r.sanPham], ['Giấy ATTP', 18, (r) => r.giayAttp],
+      ['Công suất điện (W)', 18, (r) => r.congSuat], ['Dùng lửa', 10, (r) => r.dungLua], ['Yêu cầu khác', 30, (r) => r.yeuCau], ['Tiền dịch vụ (đồng)', 14, (r) => r.phi ?? ''],
       ['Đã nộp tiền', 12, (r) => (r.daNopPhi ? 'Có' : 'Chưa')], ['Phản hồi', 30, (r) => r.phanHoi], ['Ghi chú nội bộ', 30, (r) => r.ghiChu],
       ['Gửi lúc', 18, (r) => gio(r.taoLuc)],
     ];

@@ -23,16 +23,17 @@ Mục để `null` sẽ hiện là "Đang cập nhật". Khởi động lại sa
 | Mục | Ý nghĩa |
 | --- | --- |
 | `donViToChuc` | Đơn vị tổ chức hội chợ, hiện ở chân trang |
-| `donViTiepNhan`, `dienThoai`, `email` | Đầu mối nhận hồ sơ, đang lấy từ htpg.com.vn |
-| `noiQuy`, `loaiKiot` | Đường dẫn nội quy và các loại ki-ốt, đang lấy từ htpg.com.vn |
+| `donViTiepNhan`, `dienThoai`, `email` | Đầu mối nhận hồ sơ, hiện ở chân trang |
+| `noiQuy` | Đường dẫn nội quy; có thì người đăng ký phải cam kết chấp hành |
+| `nganhHang`, `nganhThucPham` | Danh sách ngành hàng; ngành nào hỏi số giấy an toàn thực phẩm |
 | `thoiGian`, `diaDiem` | Hiện ở đầu trang |
 | `hanDangKy` | Dạng `2027-01-20T17:00:00+07:00`; quá giờ này trang tự ngừng nhận hồ sơ |
 | `moDangKy` | `false` để tạm đóng đăng ký |
 | `soGianToiDa` | Số gian tối đa cho mỗi số điện thoại |
-| `khu` | Danh sách khu: số gian, `tienDichVu` cho một gian (đồng), màu |
+| `khu` | Từng khu: kích thước, `tienDichVu` một gian (đồng), `viTri` trên mặt bằng (x, y, rộng, sâu, tính bằng mét), số gian theo từng hàng |
 | `soDoDuKien` | Đổi thành `false` khi sơ đồ đã chốt |
 
-**Các khu và số gian hiện có là dự kiến.** Tổng 85 gian khớp số ki-ốt đã quy hoạch công bố trên htpg.com.vn, còn cách chia thành sáu khu là đề xuất. Hãy chốt trước khi mở đăng ký: giảm số gian sau khi đã có hồ sơ có thể làm hồ sơ cũ trỏ tới gian không còn tồn tại.
+Sơ đồ lấy theo bản vẽ mặt bằng MB-01, cập nhật lần 3, lập 22/12/2026: 40 gian 3 × 3 m (01-40), 8 gian gỗ, 1 khu thắng cố. Đừng đổi tên hoặc bỏ gian khi đã có hồ sơ, vì hồ sơ cũ sẽ trỏ tới gian không còn tồn tại.
 
 ## Quy tắc
 

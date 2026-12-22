@@ -24,6 +24,7 @@
     <h2>Chọn khu và gian hàng</h2>
     <p id="moTaSoDo"></p>
     <div class="chugiai"><span><i></i>Còn trống</span><span><i class="c"></i>Bạn đang chọn</span><span><i class="g"></i>Đã có đơn vị giữ</span></div>
+    <div class="bando"><svg id="bando" viewBox="0 0 112 55" role="img" aria-label="Mặt bằng hội chợ: sân khấu ở đầu Tây, cổng chính ở đầu Đông, dãy gian Bắc và Nam ở nửa Tây, khu gỗ và khu thắng cố ở nửa Đông"></svg></div>
     <div class="khu" id="khu"></div>
   </section>
   <section class="band dk in" id="dang-ky">
@@ -44,11 +45,11 @@
         <h3>Gian hàng</h3>
         <label>Khu<select id="chonKhu" name="khu"><option value="">Chọn khu</option></select></label>
         <label>Số lượng gian<select id="soLuong" name="soLuong"></select></label>
+        <label class="ca">Ngành hàng<select id="nganhHang" name="nganhHang"><option value="">Chọn ngành hàng</option></select></label>
         <label class="ca">Sản phẩm, dịch vụ trưng bày<textarea id="sanPham" name="sanPham" maxlength="1000"></textarea></label>
         <label>Tổng công suất điện, W <span class="mo">(để trống nếu chưa rõ)</span><input id="congSuat" name="congSuat" type="number" min="0" max="50000" inputmode="numeric"></label>
         <label id="oAttp" hidden>Số giấy an toàn thực phẩm <span class="mo">(nếu có)</span><input id="giayAttp" name="giayAttp" maxlength="80"></label>
         <label>Có dùng lửa, bếp gas hoặc than không?<select id="dungLua" name="dungLua"><option value="">Chọn</option><option>Không</option><option>Có</option></select></label>
-        <label>Loại ki-ốt mong muốn<select id="loaiKiot" name="loaiKiot"><option value="">Để Ban Quản lý bố trí</option></select></label>
         <label class="ca">Yêu cầu khác <span class="mo">(nếu có)</span><textarea id="yeuCau" name="yeuCau" maxlength="1000"></textarea></label>
       </div>
       <aside class="tom">
