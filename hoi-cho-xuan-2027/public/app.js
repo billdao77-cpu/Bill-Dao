@@ -16,14 +16,15 @@ function veThongTin() {
   $('thongTin').innerHTML = muc.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
   $('moTaSoDo').textContent = `Bấm vào số gian để chọn, tối đa ${hc.soGianToiDa} gian trong cùng một khu. Nếu chưa muốn chọn vị trí, điền khu và số lượng ở phần dưới để Ban Tổ chức xếp.`
     + (hc.kichThuocGian ? ` Kích thước mỗi gian: ${hc.kichThuocGian}.` : '') + (hc.soDoDuKien ? ' Sơ đồ và số lượng gian là dự kiến.' : '');
-  const lh = [hc.donViToChuc && `Đơn vị tổ chức: ${esc(hc.donViToChuc)}`, hc.dienThoai && `Điện thoại: <a href="tel:${esc(hc.dienThoai.replace(/\s/g, ''))}">${esc(hc.dienThoai)}</a>`, hc.email && `Email: <a href="mailto:${esc(hc.email)}">${esc(hc.email)}</a>`].filter(Boolean);
+  const lh = [hc.donViToChuc && `Đơn vị tổ chức: ${esc(hc.donViToChuc)}`, hc.donViTiepNhan && `Tiếp nhận hồ sơ: ${esc(hc.donViTiepNhan)}`, hc.dienThoai && `Điện thoại: <a href="tel:${esc(hc.dienThoai.replace(/\s/g, ''))}">${esc(hc.dienThoai)}</a>`, hc.email && `Email: <a href="mailto:${esc(hc.email)}">${esc(hc.email)}</a>`].filter(Boolean);
   $('lienHe').innerHTML = lh.join('<br>') || 'Thông tin liên hệ Ban Tổ chức đang được cập nhật.';
+  $('noiQuy').innerHTML = hc.noiQuy ? ` Tôi đã đọc và cam kết chấp hành <a href="${esc(hc.noiQuy)}" target="_blank" rel="noopener">nội quy hộ kinh doanh</a>.` : '';
   form.hidden = !hc.dangMo; $('dong').hidden = hc.dangMo;
 }
 
 function veSoDo() {
   $('khu').innerHTML = hc.khu.map((k) => `<div class="k" style="--m:${esc(k.mau)}"><header></header><h3>${esc(k.ma)}. ${esc(k.ten)}</h3>
-    <p class="mo">${esc(k.moTa)}${k.phi != null ? `. Phí ${tien(k.phi)} một gian` : ''}</p>
+    <p class="mo">${esc(k.moTa)}${k.tienDichVu != null ? `. Tiền dịch vụ ${tien(k.tienDichVu)} một gian` : ''}</p>
     <div class="o" role="group" aria-label="Khu ${esc(k.ma)}">${Array.from({ length: k.soGian }, (_, i) => {
       const so = k.ma + String(i + 1).padStart(2, '0'), giu = hc.daGiu[so];
       return `<button type="button" data-so="${so}" aria-pressed="${chon.includes(so)}" ${giu || !hc.dangMo ? 'disabled' : ''} ${giu ? `aria-label="${so}, đã có đơn vị giữ"` : ''}>${so}</button>`;
@@ -36,7 +37,7 @@ function tomTat(thongBao = '') {
   if (chon.length) form.soLuong.value = chon.length;
   $('oAttp').hidden = !khu?.thucPham;
   $('tomGian').textContent = chon.length ? chon.join(', ') : khu ? `Khu ${khu.ma}, ${n} gian` : 'Chưa chọn';
-  $('tomPhi').textContent = thongBao || (!khu ? 'Bấm vào sơ đồ hoặc chọn khu.' : (chon.length ? '' : 'Ban Tổ chức sẽ xếp vị trí. ') + (khu.phi != null ? `Phí gian hàng: ${tien(khu.phi * n)}.` : 'Phí gian hàng sẽ do Ban Tổ chức thông báo.'));
+  $('tomPhi').textContent = thongBao || (!khu ? 'Bấm vào sơ đồ hoặc chọn khu.' : (chon.length ? '' : 'Ban Tổ chức sẽ xếp vị trí. ') + (khu.tienDichVu != null ? `Tiền dịch vụ: ${tien(khu.tienDichVu * n)}.` : 'Tiền dịch vụ sẽ do Ban Tổ chức thông báo.'));
 }
 
 function chonGian(so) {
@@ -72,7 +73,7 @@ function phieu(o, r, tieuDe) {
   const dong = [
     ['Đơn vị', r.tenDonVi], ['Trạng thái', TRANG_THAI[r.trangThai]], ['Khu', `${r.khu}. ${k?.ten ?? ''}`],
     ['Gian', r.gian.join(', ') || `${r.soLuong} gian${['cho_duyet', 'da_duyet'].includes(r.trangThai) ? ', chờ Ban Tổ chức xếp vị trí' : ''}`],
-    ['Phí gian hàng', r.phi == null ? 'Ban Tổ chức sẽ thông báo' : `${tien(r.phi)} (${r.daNopPhi ? 'đã nộp' : 'chưa ghi nhận nộp'})`],
+    ['Tiền dịch vụ', r.phi == null ? 'Ban Tổ chức sẽ thông báo' : `${tien(r.phi)} (${r.daNopPhi ? 'đã nộp' : 'chưa ghi nhận nộp'})`],
     r.phanHoi && ['Phản hồi', r.phanHoi], ['Gửi lúc', gio(r.taoLuc)],
   ].filter(Boolean);
   o.innerHTML = `<h3>${tieuDe}</h3><p class="ma">${esc(r.ma)}</p><dl>${dong.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
@@ -123,6 +124,7 @@ try {
   hc = await goi('GET', '/api/hoi-cho');
   form.loaiHinh.insertAdjacentHTML('beforeend', hc.loaiHinh.map((x) => `<option>${esc(x)}</option>`).join(''));
   form.khu.insertAdjacentHTML('beforeend', hc.khu.map((k) => `<option value="${esc(k.ma)}">${esc(k.ma)}. ${esc(k.ten)}</option>`).join(''));
+  form.loaiKiot.insertAdjacentHTML('beforeend', hc.loaiKiot.map((x) => `<option>${esc(x)}</option>`).join(''));
   form.soLuong.innerHTML = Array.from({ length: hc.soGianToiDa }, (_, i) => `<option>${i + 1}</option>`).join('');
   moNhap(); veThongTin(); veSoDo(); tomTat();
 } catch (l) { $('moTaSoDo').textContent = l.message; form.hidden = true; }

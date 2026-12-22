@@ -42,6 +42,11 @@ export function kiemTra(cfg, body) {
   if (!Number.isInteger(data.congSuat) || data.congSuat < 0 || data.congSuat > 50000)
     errors.congSuat = 'Nhập số watt từ 0 đến 50.000.';
 
+  data.dungLua = body.dungLua;
+  if (!['Có', 'Không'].includes(body.dungLua)) errors.dungLua = 'Vui lòng chọn Có hoặc Không.';
+  data.loaiKiot = body.loaiKiot || '';
+  if (data.loaiKiot && !cfg.loaiKiot.includes(data.loaiKiot)) errors.loaiKiot = 'Loại ki-ốt không hợp lệ.';
+
   data.khu = body.khu;
   const khu = cfg.khu.find((k) => k.ma === body.khu);
   if (!khu) errors.khu = 'Vui lòng chọn khu.';

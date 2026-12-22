@@ -15,7 +15,7 @@ const goi = async (method, url, body, cfg = {}) => {
   return { status: r.status, headers: r.headers, body: await r.json() };
 };
 let so = 10000000;
-const mau = (x = {}) => ({ tenDonVi: 'HTX Thử Nghiệm', loaiHinh: 'Hợp tác xã', nguoiLienHe: 'Người Thử', dienThoai: '09' + so++, diaChi: 'Phố Hiến', sanPham: 'Long nhãn', khu: 'A', gian: [], soLuong: 1, dongY: true, ...x });
+const mau = (x = {}) => ({ tenDonVi: 'HTX Thử Nghiệm', loaiHinh: 'Hợp tác xã', nguoiLienHe: 'Người Thử', dienThoai: '09' + so++, diaChi: 'Phố Hiến', sanPham: 'Long nhãn', dungLua: 'Không', khu: 'A', gian: [], soLuong: 1, dongY: true, ...x });
 const mo = (s) => new Promise((ok) => s.listen(0, '127.0.0.1', () => ok(`http://127.0.0.1:${s.address().port}`)));
 
 before(async () => { server = taoUngDung({ config, dataDir: dir, adminPassword: 'bi-mat' }); goc = await mo(server); });
@@ -46,7 +46,7 @@ test('nhiều đơn vị cùng giành một gian: chỉ một đơn vị đượ
 test('từ chối dữ liệu sai', async () => {
   const r = await goi('POST', '/api/dang-ky', { khu: 'A', gian: ['B01'] });
   assert.equal(r.status, 422);
-  for (const k of ['tenDonVi', 'dienThoai', 'loaiHinh', 'gian', 'dongY']) assert.ok(r.body.errors[k], k);
+  for (const k of ['tenDonVi', 'dienThoai', 'loaiHinh', 'dungLua', 'gian', 'dongY']) assert.ok(r.body.errors[k], k);
   assert.equal((await goi('POST', '/api/dang-ky', mau({ gian: ['A99'] }))).status, 422);
   assert.equal((await goi('POST', '/api/dang-ky', mau({ soLuong: 5 }))).status, 422);
 });
