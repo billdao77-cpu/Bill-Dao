@@ -5,10 +5,11 @@ export const gio = (s) => new Date(s).toLocaleString('vi-VN', { dateStyle: 'shor
 export const gianKhu = (k) => k.hang.flatMap((h) => h.gian);
 export const TRANG_THAI = { cho_duyet: 'Chờ duyệt', da_duyet: 'Đã duyệt', tu_choi: 'Từ chối', da_huy: 'Đã hủy' };
 
-export async function goi(method, url, body) {
+/** Gọi api.php; có body thì gửi POST. */
+export async function goi(viec, body) {
   let r;
   try {
-    r = await fetch(url, { method, headers: body && { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
+    r = await fetch('api.php?viec=' + viec, { method: body ? 'POST' : 'GET', headers: body && { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body).normalize('NFC') });
   } catch { throw Object.assign(new Error('Không kết nối được máy chủ. Vui lòng kiểm tra mạng rồi thử lại.'), { status: 0 }); }
   const kq = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(kq.loi ?? 'Có lỗi xảy ra. Vui lòng thử lại.'), { status: r.status, ...kq });

@@ -19,7 +19,7 @@ function ve() {
 
 async function tai() {
   try {
-    [ds, hc] = await Promise.all([goi('GET', '/api/admin/ho-so'), goi('GET', '/api/hoi-cho')]);
+    [ds, hc] = await Promise.all([goi('admin-ho-so'), goi('hoi-cho')]);
     if ($('locKhu').options.length === 1) {
       $('locKhu').insertAdjacentHTML('beforeend', lc(hc.khu.map((k) => [k.ma, k.ten])));
       $('locTt').insertAdjacentHTML('beforeend', lc(Object.entries(TRANG_THAI)));
@@ -68,7 +68,7 @@ $('sua').onsubmit = async (e) => {
   const tatCa = hc.khu.flatMap(gianKhu);
   b.gian = b.gian.split(/[,;]+/).map((x) => x.trim()).filter(Boolean).map((x) => tatCa.find((g) => khong(g) === khong(x) || g === x.padStart(2, '0')) ?? x);
   $('luu').disabled = true; $('loiSua').textContent = ''; hienLoi(f);
-  try { await goi('PATCH', '/api/admin/ho-so/' + dang.id, b); $('hop').close(); await tai(); }
+  try { await goi('admin-cap-nhat', { ...b, id: dang.id }); $('hop').close(); await tai(); }
   catch (l) {
     if (l.status === 401) return tai();
     hienLoi(f, l.errors)?.focus(); $('loiSua').textContent = l.message;
@@ -77,10 +77,10 @@ $('sua').onsubmit = async (e) => {
 $('ds').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b) mo(ds.find((r) => r.id === Number(b.dataset.id))); };
 for (const i of ['tim', 'locTt', 'locKhu']) $(i).oninput = ve;
 $('taiLai').onclick = tai;
-$('ra').onclick = async () => { await goi('POST', '/api/admin/dang-xuat', {}).catch(() => {}); tai(); };
+$('ra').onclick = async () => { await goi('dang-xuat', {}).catch(() => {}); tai(); };
 $('vao').onsubmit = async (e) => {
   e.preventDefault(); $('loiVao').textContent = '';
-  try { await goi('POST', '/api/admin/dang-nhap', { matKhau: $('matKhau').value }); $('matKhau').value = ''; await tai(); }
+  try { await goi('dang-nhap', { matKhau: $('matKhau').value }); $('matKhau').value = ''; await tai(); }
   catch (l) { $('loiVao').textContent = l.message; }
 };
 tai();

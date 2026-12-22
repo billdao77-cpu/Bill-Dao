@@ -100,7 +100,7 @@ function phieu(o, r, tieuDe) {
   o.hidden = false;
 }
 
-async function taiLai() { hc = await goi('GET', '/api/hoi-cho'); veThongTin(); veSoDo(); }
+async function taiLai() { hc = await goi('hoi-cho'); veThongTin(); veSoDo(); }
 
 form.addEventListener('input', (e) => {
   const l = $(e.target.id + '-loi');
@@ -114,7 +114,7 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   $('gui').disabled = true; $('loiChung').textContent = ''; hienLoi(form);
   try {
-    const r = await goi('POST', '/api/dang-ky', docForm());
+    const r = await goi('dang-ky', docForm());
     try { sessionStorage.removeItem(NHAP); } catch {}
     phieu($('phieu'), r, 'Đã nhận hồ sơ. Hãy lưu mã này để tra cứu kết quả');
     $('phieu').insertAdjacentHTML('beforeend', '<div class="nuts"><button type="button" id="inPhieu">In phiếu</button><button type="button" class="vien" id="them">Đăng ký đơn vị khác</button></div>');
@@ -136,12 +136,12 @@ form.addEventListener('submit', async (e) => {
 $('formTc').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('loiTc').textContent = ''; $('phieuTc').hidden = true;
-  try { phieu($('phieuTc'), await goi('POST', '/api/tra-cuu', { ma: $('tcMa').value, dienThoai: $('tcSdt').value }), 'Kết quả hồ sơ'); }
+  try { phieu($('phieuTc'), await goi('tra-cuu', { ma: $('tcMa').value, dienThoai: $('tcSdt').value }), 'Kết quả hồ sơ'); }
   catch (l) { $('loiTc').textContent = l.message; }
 });
 
 try {
-  hc = await goi('GET', '/api/hoi-cho');
+  hc = await goi('hoi-cho');
   form.loaiHinh.insertAdjacentHTML('beforeend', hc.loaiHinh.map((x) => `<option>${esc(x)}</option>`).join(''));
   form.khu.insertAdjacentHTML('beforeend', hc.khu.map((k) => `<option value="${esc(k.ma)}">${esc(k.ten)}</option>`).join(''));
   form.nganhHang.insertAdjacentHTML('beforeend', hc.nganhHang.map((x) => `<option>${esc(x)}</option>`).join(''));

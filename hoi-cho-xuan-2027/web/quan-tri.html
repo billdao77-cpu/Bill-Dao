@@ -2,11 +2,12 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Quản trị gian hàng Hội chợ Xuân 2027</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body class="qt">
 <form class="vao" id="vao" hidden>
@@ -16,7 +17,7 @@
   <button>Đăng nhập</button>
 </form>
 <div id="trong" hidden>
-  <div class="thanh"><h1>Quản trị gian hàng</h1><button class="vien" id="taiLai">Tải lại</button><a class="nut vang" href="/api/admin/excel">Xuất Excel</a><button class="vien" id="ra">Đăng xuất</button></div>
+  <div class="thanh"><h1>Quản trị gian hàng</h1><button class="vien" id="taiLai">Tải lại</button><a class="nut vang" href="api.php?viec=admin-excel">Xuất Excel</a><button class="vien" id="ra">Đăng xuất</button></div>
   <main>
     <div class="so4" id="so"></div>
     <div class="loc">
@@ -30,6 +31,6 @@
   </main>
 </div>
 <dialog id="hop" aria-labelledby="hopTen"><form id="sua" novalidate></form></dialog>
-<script type="module" src="/admin.js"></script>
+<script type="module" src="admin.js"></script>
 </body>
 </html>
