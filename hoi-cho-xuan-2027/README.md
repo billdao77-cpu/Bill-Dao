@@ -15,6 +15,12 @@ Nếu trang báo thư mục `rieng` chưa cho phép ghi, cấp quyền 755 (ho�
 
 **Khi cập nhật phiên bản mới:** không xóa thư mục `rieng` và không ghi đè `rieng/cai-dat.php`. Tệp `khoa.php` và `dang-ky-*.db` trong đó là toàn bộ hồ sơ.
 
+### Đẩy lên tự động
+
+Lưu năm mục trong GitHub, Settings > Secrets and variables > Actions của kho mã: `FTP_MAY_CHU`, `FTP_TAI_KHOAN`, `FTP_MAT_KHAU`, `FTP_THU_MUC` (thư mục chứa `index.html` của trang, thường là `public_html`), `QUAN_TRI_MAT_KHAU`. Sau đó mỗi lần `web/` thay đổi trên nhánh, `day-len.sh` tải lên hosting qua FTP có mã hóa.
+
+Cách này không xóa hồ sơ, nhưng ghi đè `config.json` và `rieng/cai-dat.php`: hãy sửa cấu hình trong kho mã, không sửa trực tiếp trên hosting.
+
 ## Chạy thử trên máy
 
 ```bash
