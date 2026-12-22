@@ -12,7 +12,7 @@ function veThongTin() {
   const tong = hc.khu.reduce((n, k) => n + gianKhu(k).length, 0);
   const muc = [
     ['Thời gian', hc.thoiGian ?? chuaCo], ['Địa điểm', hc.diaDiem ?? chuaCo],
-    ['Hạn đăng ký', hc.hanDangKy ? gio(hc.hanDangKy) : chuaCo], ['Gian còn trống', `${tong - Object.keys(hc.daGiu).length} / ${tong}`],
+    ['Hạn đăng ký', !hc.dangMo ? 'Đã đóng' : hc.hanDangKy ? gio(hc.hanDangKy) : 'Đến khi hết gian'], ['Gian còn trống', `${tong - Object.keys(hc.daGiu).length} / ${tong}`],
   ];
   $('thongTin').innerHTML = muc.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
   $('moTaSoDo').textContent = `Bấm vào số gian để chọn, tối đa ${hc.soGianToiDa} gian trong cùng một khu. Nếu chưa muốn chọn vị trí, điền khu và số lượng ở phần dưới để Ban Tổ chức xếp.`

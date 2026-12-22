@@ -34,7 +34,7 @@ Mục để `null` sẽ hiện là "Đang cập nhật". Sửa xong có hiệu l
 | `noiQuy` | Đường dẫn nội quy; có thì người đăng ký phải cam kết chấp hành |
 | `nganhHang`, `nganhThucPham` | Danh sách ngành hàng; ngành nào hỏi số giấy an toàn thực phẩm |
 | `thoiGian`, `diaDiem` | Hiện ở đầu trang |
-| `hanDangKy` | Dạng `2026-12-25T17:00:00+07:00`; quá giờ này trang tự ngừng nhận hồ sơ |
+| `hanDangKy` | Dạng `2026-12-25T17:00:00+07:00`; quá giờ này trang tự ngừng nhận hồ sơ. Để `null` là không đặt hạn, trang ghi "Đến khi hết gian" |
 | `moDangKy` | `false` để tạm đóng đăng ký |
 | `soGianToiDa` | Số gian tối đa cho mỗi số điện thoại |
 | `khu` | Từng khu: kích thước, `tienDichVu` một gian (đồng), `viTri` trên mặt bằng (x, y, rộng, sâu, tính bằng mét), số gian theo từng hàng |
