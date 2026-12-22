@@ -1,60 +1,39 @@
-# Đăng ký gian hàng Hội chợ Xuân - Chào năm mới 2027
+# Hội chợ Xuân - Chào năm mới 2027
 
-Trang công khai để các đơn vị chọn gian trên sơ đồ, gửi hồ sơ và tra cứu kết quả; trang quản trị để Ban Tổ chức duyệt, xếp gian, ghi nhận tiền dịch vụ và xuất Excel.
+Trang đăng ký gian hàng, gộp vào phần mềm Nam Hòa. Đăng ký gửi thẳng vào tab "Đăng ký" của mục Hội chợ & Sự kiện; gian trống và giá thuê lấy từ phần mềm, không có cơ sở dữ liệu riêng.
 
-## Đưa lên hosting htpg.com.vn
+- `web/`: trang cho đơn vị đăng ký, đặt tại `public_html/hoi-cho-xuan-2027/`. Sửa thông tin ở `web/cau-hinh.js`.
+- `nam-hoa/`: sơ đồ cho trang quản trị, chép vào `public_html/pho-di-bo-nam-hoa/`.
+- Kiểm thử: `node --test test/logic.test.mjs`
 
-Cần PHP 7.4 trở lên. Không phải tạo cơ sở dữ liệu.
+## Cài đặt
 
-1. Mở `web/rieng/cai-dat.php`, đặt mật khẩu quản trị (ít nhất 10 ký tự).
-2. Tải toàn bộ nội dung thư mục `web/` lên hosting, vào thư mục mới `hoi-cho-xuan-2027` nằm cạnh `index.html` của trang.
-3. Mở `https://htpg.com.vn/hoi-cho-xuan-2027/`, gửi một hồ sơ thử.
-4. Vào `https://htpg.com.vn/hoi-cho-xuan-2027/quan-tri.html`, đăng nhập và chuyển hồ sơ thử sang "Đã hủy".
+Sao lưu cơ sở dữ liệu và các tệp sẽ sửa trước khi làm.
 
-Nếu trang báo thư mục `rieng` chưa cho phép ghi, cấp quyền 755 (hoặc 775) cho thư mục đó. Nếu báo chưa bật SQLite, tạo cơ sở dữ liệu MySQL trên hosting rồi điền vào `cai-dat.php`; chương trình tự tạo bảng.
+1. Tạo sự kiện mới (không dùng "Sao chép" từ Phiên chợ): tên "Hội chợ Xuân - Chào năm mới 2027", khai mạc 26/12/2026, kết thúc 03/01/2027, địa điểm "Quảng trường Nguyễn Văn Linh, tỉnh Hưng Yên". Đơn vị tổ chức để trống nếu chưa có.
+2. Tạo 4 khu và 49 gian, trạng thái "trong". Giá để 0 cho tới khi Ban Tổ chức chốt; giá 0 thì trang ghi "Giá thuê sẽ do Ban Tổ chức thông báo".
 
-**Khi cập nhật phiên bản mới:** không xóa thư mục `rieng` và không ghi đè `rieng/cai-dat.php`. Tệp `khoa.php` và `dang-ky-*.db` trong đó là toàn bộ hồ sơ.
+   | Tên khu | Mã gian | Kích thước |
+   |---|---|---|
+   | Dãy phía Bắc (PB) | PB-01 đến PB-20 | 3m × 3m |
+   | Khu gỗ (GO) | GO-01 đến GO-08 | 8,75m × 5m |
+   | Dãy phía Nam (PN) | PN-21 đến PN-40 | 3m × 3m |
+   | Khu thắng cố (TC) | TC-01 | 35m × 10m |
 
-### Đẩy lên tự động
+   Màn hình quản trị không có nút tạo khu: xem `api/hoi_cho.php` có hỗ trợ không, nếu không thì thêm 4 dòng vào bảng khu vực.
+3. Mã sự kiện (số sau `?id=`) đang ghi là 2. Nếu khác, sửa ở `web/cau-hinh.js` và `nam-hoa/assets/data/so-do-hoi-cho-xuan-2027.js`.
+4. Tải `web/` và `nam-hoa/assets/` lên đúng chỗ.
+5. Trong `assets/js/hoi-cho.js`, thêm vào `STATIC_PLAN`:
 
-Lưu năm mục trong GitHub, Settings > Secrets and variables > Actions của kho mã: `FTP_MAY_CHU`, `FTP_TAI_KHOAN`, `FTP_MAT_KHAU`, `FTP_THU_MUC` (thư mục chứa `index.html` của trang, thường là `public_html`), `QUAN_TRI_MAT_KHAU`. Sau đó mỗi lần `web/` thay đổi trên nhánh, `day-len.sh` tải lên hosting qua FTP có mã hóa.
+   ```js
+   2: { data: 'assets/data/so-do-hoi-cho-xuan-2027.js?v=1', img: 'assets/img/so-do-hoi-cho-xuan-2027.webp' },
+   ```
 
-Cách này không xóa hồ sơ, nhưng ghi đè `config.json` và `rieng/cai-dat.php`: hãy sửa cấu hình trong kho mã, không sửa trực tiếp trên hosting.
+   rồi tăng số `?v=` của tệp này trong `hoi-cho.html`.
+6. Trong `dang-ky-gian-hang.html`, thêm ngay sau `<head>` để link chép từ trang quản trị mở đúng trang:
 
-## Chạy thử trên máy
-
-```bash
-php -S localhost:8000 -t web
-```
-
-Kiểm thử (cần Node.js): `node --test test/server.test.mjs`
-
-## Thông tin cần điền trong `web/config.json`
-
-Mục để `null` sẽ hiện là "Đang cập nhật". Sửa xong có hiệu lực ngay.
-
-| Mục | Ý nghĩa |
-| --- | --- |
-| `donViToChuc` | Đơn vị tổ chức hội chợ, hiện ở chân trang |
-| `donViTiepNhan`, `dienThoai`, `email` | Đầu mối nhận hồ sơ, hiện ở chân trang |
-| `noiQuy` | Đường dẫn nội quy; có thì người đăng ký phải cam kết chấp hành |
-| `nganhHang`, `nganhThucPham` | Danh sách ngành hàng; ngành nào hỏi số giấy an toàn thực phẩm |
-| `thoiGian`, `diaDiem` | Hiện ở đầu trang |
-| `hanDangKy` | Dạng `2026-12-25T17:00:00+07:00`; quá giờ này trang tự ngừng nhận hồ sơ. Để `null` là không đặt hạn, trang ghi "Đến khi hết gian" |
-| `moDangKy` | `false` để tạm đóng đăng ký |
-| `soGianToiDa` | Số gian tối đa cho mỗi số điện thoại |
-| `khu` | Từng khu: kích thước, `tienDichVu` một gian (đồng), `viTri` trên mặt bằng (x, y, rộng, sâu, tính bằng mét), số gian theo từng hàng |
-| `soDoDuKien` | Đổi thành `false` khi sơ đồ đã chốt |
-
-Sơ đồ lấy theo bản vẽ mặt bằng MB-01, cập nhật lần 3, lập 22/12/2026: 40 gian 3 × 3 m (01-40), 8 gian gỗ, 1 khu thắng cố. Đừng đổi tên hoặc bỏ gian khi đã có hồ sơ, vì hồ sơ cũ sẽ trỏ tới gian không còn tồn tại.
-
-## Quy tắc
-
-- Gian được giữ ngay khi gửi hồ sơ; từ chối hoặc hủy hồ sơ sẽ trả gian về trạng thái trống.
-- Mỗi gian chỉ thuộc một hồ sơ, kể cả khi nhiều đơn vị gửi cùng lúc.
-- Phải xếp số gian trước khi duyệt.
-- Chương trình không tự gửi email hay SMS; đơn vị tra cứu bằng mã hồ sơ và số điện thoại.
-
-## Sao lưu
-
-Xuất Excel hằng ngày từ trang quản trị, và tải cả thư mục `rieng` về máy. Thư mục này chứa thông tin cá nhân của người đăng ký, không gửi công khai và không đưa lên Git.
+   ```html
+   <script>if (new URLSearchParams(location.search).get('id') === '2') location.replace('../hoi-cho-xuan-2027/');</script>
+   ```
+7. Kiểm tra đồng bộ Google Sheet (tab DONG_BO_GIAN) chỉ áp dụng cho sự kiện 1.
+8. Gửi một đăng ký thử, xem nó hiện trong tab Đăng ký của sự kiện mới rồi xóa đúng đăng ký thử đó. Kiểm tra trang Phiên chợ (`?id=1`) vẫn như cũ.

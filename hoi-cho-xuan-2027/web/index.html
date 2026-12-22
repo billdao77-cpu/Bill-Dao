@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đăng ký gian hàng Hội chợ Xuân 2027</title>
-<meta name="description" content="Chọn gian trên sơ đồ, gửi hồ sơ đăng ký và tra cứu kết quả duyệt gian hàng Hội chợ Xuân - Chào năm mới 2027.">
+<meta name="description" content="Xem gian còn trống trên sơ đồ và đăng ký gian hàng Hội chợ Xuân - Chào năm mới 2027.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -15,7 +15,7 @@
   <div class="chu">
     <h1>Hội chợ Xuân - Chào năm mới 2027</h1>
     <p class="cd">Hưng Yên bừng sáng kỷ nguyên mới</p>
-    <nav><a class="nut vang" href="#chon-gian">Đăng ký gian hàng</a><a class="nut vien" href="#tra-cuu">Tra cứu hồ sơ</a></nav>
+    <nav><a class="nut vang" href="#chon-gian">Đăng ký gian hàng</a><a class="nut vien" id="goi" href="#">Gọi Ban Tổ chức</a></nav>
   </div>
   <img class="canh" src="canh-hoi-cho.svg" alt="Bình minh sau cổng tam quan, hai bên là các gian hàng Tết treo đèn lồng">
 </div>
@@ -30,7 +30,7 @@
   </section>
   <section class="band dk in" id="dang-ky">
     <h2>Thông tin đăng ký</h2>
-    <p id="dong" hidden><strong>Hiện không nhận đăng ký mới.</strong> Bạn vẫn có thể tra cứu hồ sơ đã gửi ở bên dưới.</p>
+    <p id="dong" hidden><strong>Hiện không nhận đăng ký trực tuyến.</strong> Vui lòng gọi Ban Tổ chức để được hướng dẫn.</p>
     <p>Khi xét duyệt, đơn vị chuẩn bị giấy tờ tùy thân của người đại diện, giấy đăng ký kinh doanh nếu thuộc diện phải đăng ký, và giấy tờ an toàn thực phẩm nếu bán đồ ăn uống.</p>
     <form id="form" novalidate>
       <div class="luoi">
@@ -47,32 +47,29 @@
         <label>Khu<select id="chonKhu" name="khu"><option value="">Chọn khu</option></select></label>
         <label>Số lượng gian<select id="soLuong" name="soLuong"></select></label>
         <label class="ca">Ngành hàng<select id="nganhHang" name="nganhHang"><option value="">Chọn ngành hàng</option></select></label>
-        <label class="ca">Sản phẩm, dịch vụ trưng bày<textarea id="sanPham" name="sanPham" maxlength="1000"></textarea></label>
+        <label class="ca">Sản phẩm, dịch vụ trưng bày<textarea id="sanPham" name="sanPham" maxlength="200"></textarea></label>
         <label>Tổng công suất điện, W <span class="mo">(để trống nếu chưa rõ)</span><input id="congSuat" name="congSuat" type="number" min="0" max="50000" inputmode="numeric"></label>
         <label id="oAttp" hidden>Số giấy an toàn thực phẩm <span class="mo">(nếu có)</span><input id="giayAttp" name="giayAttp" maxlength="80"></label>
         <label>Có dùng lửa, bếp gas hoặc than không?<select id="dungLua" name="dungLua"><option value="">Chọn</option><option>Không</option><option>Có</option></select></label>
-        <label class="ca">Yêu cầu khác <span class="mo">(nếu có)</span><textarea id="yeuCau" name="yeuCau" maxlength="1000"></textarea></label>
+        <label class="ca">Yêu cầu khác <span class="mo">(nếu có)</span><textarea id="yeuCau" name="yeuCau" maxlength="600"></textarea></label>
+        <details class="ca"><summary>Nội quy gian hàng</summary><ul>
+          <li>Chấp hành quy định về an toàn thực phẩm; gian ẩm thực ký cam kết an toàn thực phẩm.</li>
+          <li>Người chế biến, phục vụ dùng trang phục bảo hộ và giữ vệ sinh cá nhân.</li>
+          <li>Thu gom, phân loại rác thải, nước thải đúng quy định; giữ sạch khu vực gian hàng.</li>
+          <li>Chấp hành quy định phòng cháy chữa cháy, an ninh trật tự, an toàn điện.</li>
+          <li>Chịu sự kiểm tra, giám sát của Ban Tổ chức và cơ quan chức năng.</li></ul></details>
+        <label class="bay" aria-hidden="true">Website<input name="website" id="website" tabindex="-1" autocomplete="off"></label>
       </div>
       <aside class="tom">
         <h3>Gian bạn chọn</h3>
         <div class="so" id="tomGian" aria-live="polite"></div>
         <p id="tomPhi"></p>
-        <label class="dy"><input type="checkbox" id="dongY" name="dongY"><span>Tôi xác nhận thông tin là đúng và đồng ý để Ban Tổ chức sử dụng thông tin này để xét duyệt, liên hệ về gian hàng.<span id="noiQuy"></span></span></label>
+        <label class="dy"><input type="checkbox" id="dongY" name="dongY"><span>Tôi xác nhận thông tin là đúng, đồng ý nội quy gian hàng và để Ban Tổ chức dùng thông tin này để liên hệ, xếp gian.</span></label>
         <p class="loi" id="loiChung" role="alert"></p>
         <button id="gui">Gửi đăng ký</button>
       </aside>
     </form>
     <div class="phieu" id="phieu" tabindex="-1" hidden></div>
-  </section>
-  <section class="band tc" id="tra-cuu">
-    <h2>Tra cứu hồ sơ</h2>
-    <form id="formTc">
-      <label>Mã hồ sơ<input id="tcMa" name="ma" required placeholder="HY27-XXXXXXX" autocapitalize="characters" autocomplete="off"></label>
-      <label>Điện thoại đã đăng ký<input id="tcSdt" name="dienThoai" type="tel" required></label>
-      <button>Xem kết quả</button>
-    </form>
-    <p class="loi" id="loiTc" role="alert"></p>
-    <div class="phieu" id="phieuTc" hidden></div>
   </section>
 </main>
 <footer class="band"><p id="lienHe"></p></footer>
