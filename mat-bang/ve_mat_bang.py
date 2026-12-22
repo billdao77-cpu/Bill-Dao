@@ -1,8 +1,8 @@
 """Mặt bằng 2D hội chợ xuân – A3 ngang, tỷ lệ 1:300 (1 m = 10/3 mm).
-Dùng: python3 ve_mat_bang.py <thư mục font woff2> <ảnh sân khấu webp> <file svg xuất ra>
+Dùng: python3 ve_mat_bang.py <thư mục font woff2> <ảnh sân khấu> <ảnh PTB> <ảnh 360> <file svg xuất ra>
 Gốc toạ độ (m): x = 0 mép ngoài vỉa hè phía Tây; y = 0 mép cỏ phía Bắc."""
 import base64, sys
-F, IMG, OUT = sys.argv[1:4]
+F, IMG_SK, IMG_PTB, IMG_360, OUT = sys.argv[1:6]
 b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
 K = 10/3
 X = lambda m: 23.333 + m*K
@@ -123,11 +123,27 @@ text(X(7.8), Y(23), 'SÂN KHẤU', 5, '#fff', 800, rot=-90)
 text(X(9.7), Y(23), '12 × 5 m', 3.2, '#fff', 700, rot=-90)
 mrect(11, 21, 1, 4, '#e88088', INK, .25)
 for i in (.33, .66): line(X(11+i), Y(21), X(11+i), Y(25), INK, .15)
-a(f'<circle cx="{X(56)}" cy="{Y(23)}" r="{3*K}" fill="{GOLD}" stroke="{NAVY}" stroke-width=".7"/>')
-text(X(56), Y(22.6), '360', 6, NAVY, 800); text(X(56), Y(24.2), '6 × 6 m', 2.8, NAVY, 700)
-mrect(93, 20, 1, 6, NAVY, INK, .3)
-text(X(91.9), Y(23), 'PTB', 4.6, NAVY, 800, rot=-90)
-text(X(90.5), Y(23), '6 × 1 m', 2.8, NAVY, 700, rot=-90)
+# booth check-in 360: bục tròn, vách cong phía Tây, bục đứng ở tâm, mở về phía cổng
+a(f'<circle cx="{X(56)}" cy="{Y(23)}" r="{3*K}" fill="{RED}" stroke="{GOLD}" stroke-width=".9"/>')
+a(f'<path d="M{X(57.1):.2f} {Y(20.75):.2f} A{2.5*K:.2f} {2.5*K:.2f} 0 1 0 {X(57.1):.2f} {Y(25.25):.2f}" fill="none" stroke="#fff1d6" stroke-width="1.7"/>')
+for y in (20.75, 25.25): a(f'<circle cx="{X(57.5):.2f}" cy="{Y(y):.2f}" r=".9" fill="#f49ac0" stroke="#fff" stroke-width=".2"/>')
+a(f'<circle cx="{X(56)}" cy="{Y(23)}" r="4.3" fill="#6d1016" stroke="{GOLD}" stroke-width=".5"/>')
+text(X(56), Y(23), '360', 3.8, '#fff', 800)
+def east(x, y, c, s=1.5): a(f'<path d="M{X(x)} {Y(y)-s} L{X(x)+s*1.3} {Y(y)} L{X(x)} {Y(y)+s}Z" fill="{c}"/>')
+east(59.15, 23, RED)
+text(X(55.4), Y(27.1), 'CHECK-IN 360', 3.3, RED, 800); text(X(55.4), Y(28.3), '6 × 6 m', 2.8, INK, 700)
+# photobooth: bệ 6 × 1 m, mảng sóng, bồn hoa hai đầu, mặt quay ra cổng
+mrect(93, 20, 1, 6, NAVY, '#b98a4a', .6, r=.9)
+a(f'<path d="M{X(93.25):.2f} {Y(20.5):.2f} C{X(94.1):.2f} {Y(22):.2f} {X(92.9):.2f} {Y(24):.2f} {X(93.7):.2f} {Y(25.5):.2f}" fill="none" stroke="{GOLD}" stroke-width=".7"/>')
+for y, c in ((20.45, '#d13fa8'), (20.95, GOLD), (25.05, GOLD), (25.55, '#d13fa8')):
+    a(f'<circle cx="{X(93.72):.2f}" cy="{Y(y):.2f}" r=".75" fill="{c}"/>')
+east(94.2, 21.2, NAVY, 1.3); east(94.2, 24.8, NAVY, 1.3)
+text(X(91.9), Y(23), 'PHOTOBOOTH', 3.4, NAVY, 800, rot=-90)
+text(X(90.5), Y(23), 'PTB 6 × 1 m', 2.8, NAVY, 700, rot=-90)
+text(X(97), Y(23.8), 'Khoảng chụp', 2.3, NAVY, 700)
+def badge(x, y, n):
+    a(f'<circle cx="{x}" cy="{y}" r="2.7" fill="#fff" stroke="{NAVY}" stroke-width=".6"/>'); text(x, y, n, 3.4, NAVY, 800)
+badge(X(8.5), Y(15.7), 'A'); badge(X(92.2), Y(17.3), 'B'); badge(X(56), Y(18.6), 'C')
 mrect(100, 17, 2, 12, '#f08a1d', INK, .4)
 text(X(101.25), Y(23), 'CỔNG 12 m', 3.5, '#fff', 800, rot=-90)
 text(X(105), Y(20.6), 'CỔNG', 3.6, INK, 800); text(X(105), Y(21.8), 'CHÍNH', 3.6, INK, 800)
@@ -166,49 +182,56 @@ y0 = 238
 def head(x, w, s):
     rect(x, y0, w, 51, '#fff', '#9aa3b2', .25); rect(x, y0, w, 6, NAVY)
     text(x+3, y0+3, s, 3, '#fff', 700, 'start')
-head(8, 166, 'BẢNG TỔNG HỢP HẠNG MỤC')
-rows = [('Gian hàng phía Bắc (01-20)', '20 gian', '3 × 3 m/gian', '180', '#fff', NAVY),
-        ('Gian hàng phía Nam (21-40)', '20 gian', '3 × 3 m/gian', '180', '#fff', NAVY),
+head(8, 108, 'BẢNG TỔNG HỢP HẠNG MỤC')
+rows = [('Gian hàng Bắc (01-20)', '20 gian', '3 × 3 m/gian', '180', '#fff', NAVY),
+        ('Gian hàng Nam (21-40)', '20 gian', '3 × 3 m/gian', '180', '#fff', NAVY),
         ('Khu gỗ (Gỗ 1-8)', '8 gian', '8,75 × 5 m/gian', '350', WOODL, WOOD),
         ('Khu thắng cố', '1 khu', '35 × 10 m', '350', HOTL, HOT),
-        ('Sân khấu', '1', '12 × 5 m', '60', RED, INK),
-        ('Booth 360', '1', '6 × 6 m', '36', GOLD, NAVY),
-        ('Photobooth (PTB)', '1', '6 × 1 m', '6', NAVY, INK),
+        ('Sân khấu (A)', '1', '12 × 5 m', '60', RED, INK),
+        ('Photobooth - PTB (B)', '1', '6 × 1 m', '6', NAVY, INK),
+        ('Booth check-in 360 (C)', '1', '6 × 6 m', '36', RED, GOLD),
         ('Cổng chính', '1', 'Rộng 12 m', '-', '#f08a1d', INK)]
 yy = y0+9.2
-for x, s, an in ((18, 'Hạng mục', 'start'), (88, 'Số lượng', 'start'), (116, 'Kích thước', 'start'), (170, 'Diện tích (m²)', 'end')):
+for x, s, an in ((18, 'Hạng mục', 'start'), (61, 'Số lượng', 'start'), (75, 'Kích thước', 'start'), (113, 'm²', 'end')):
     text(x, yy, s, 2.7, DIM, 700, an)
 for i, (n, q, k, s, f, st) in enumerate(rows):
     y = yy+4.75*(i+1)
-    line(11, y-2.38, 171, y-2.38, '#ccd2dc', .15)
+    line(11, y-2.38, 113.5, y-2.38, '#ccd2dc', .15)
     rect(12, y-1.5, 3, 3, f, st, .3)
-    text(18, y, n, 3, INK, 700, 'start'); text(88, y, q, 3, INK, 500, 'start')
-    text(116, y, k, 3, INK, 500, 'start'); text(170, y, s, 3, INK, 700, 'end')
+    text(18, y, n, 3, INK, 700, 'start'); text(61, y, q, 3, INK, 500, 'start')
+    text(75, y, k, 3, INK, 500, 'start'); text(113, y, s, 3, INK, 700, 'end')
 
-head(177, 79, 'SÂN KHẤU: PHỐI CẢNH THAM KHẢO')
-a(f'<image x="178" y="{y0+6.6}" width="77" height="43.5" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/webp;base64,{b64(IMG)}"/>')
+def view(x, n, title, img, h, cap):
+    head(x, 62, '')
+    badge(x+4.5, y0+3, n); text(x+9, y0+3, title, 3, '#fff', 700, 'start')
+    a(f'<image x="{x+1}" y="{y0+7}" width="60" height="{h}" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/webp;base64,{b64(img)}"/>')
+    for i, c in enumerate(cap): text(x+3, y0+43.7+4.1*i, c, 2.6, INK, 700 if i == 0 else 500, 'start')
+view(118, 'A', 'SÂN KHẤU', IMG_SK, 34, ('Sân khấu 12 × 5 m', 'Đầu Tây, quay mặt vào sân chung'))
+view(182, 'B', 'PHOTOBOOTH (PTB)', IMG_PTB, 34, ('Bệ 6 × 1 m, cách cổng 6 m', 'Mặt chữ quay ra cổng chính'))
+view(246, 'C', 'CHECK-IN 360', IMG_360, 34, ('Mặt bằng 6 × 6 m, bục quay 360 ở tâm', 'Giữa sân, mặt mở về phía cổng'))
 
-head(259, 87, 'KÝ HIỆU VÀ GHI CHÚ')
-y = y0+10
-rect(262, y-1.6, 5, 3.4, '#fff', NAVY, .25); rect(262.2, y-1.6, 4.6, .8, BLUE); tri(264.5, y+.6, -1, BLUE, .9)
-text(270, y, 'Vạch màu và tam giác: mặt mở gian hàng', 2.6, INK, 500, 'start')
-y += 5; a(f'<path d="M262 {y}H268" stroke="{BLUE}" stroke-width=".7" stroke-dasharray="2 1" marker-end="url(#m)"/>')
-text(270, y, 'Hướng di chuyển của khách', 2.6, INK, 500, 'start')
-for i, s in enumerate(('1. Kích thước trên bản vẽ tính bằng mét (m).',
-                       '2. Vỉa hè và biên cỏ đo lại từ sơ đồ hiện trạng, cần',
-                       '    đo thực địa trước khi thi công.',
-                       '3. Hai khu 35 × 10 m sát mép cỏ, ăn vào sân 4 m so',
-                       '    với dãy gian hàng; khoảng thông thủy còn 26 m.',
-                       '4. Bàn ghế, dải bếp khu thắng cố là phương án gợi ý.')):
-    text(265.2 if s[0] == ' ' else 262, y+5.4+4.6*i, s.strip(), 2.6, INK, 500, 'start')
+head(310, 64, 'KÝ HIỆU VÀ GHI CHÚ')
+y = y0+9.4
+tri(315.5, y+.2, -1, BLUE, 1.2); text(320, y, 'Mặt mở gian hàng, hướng nhìn', 2.5, INK, 500, 'start')
+y += 4.2; a(f'<path d="M312.5 {y}H318.5" stroke="{BLUE}" stroke-width=".7" stroke-dasharray="2 1" marker-end="url(#m)"/>')
+text(320, y, 'Hướng di chuyển của khách', 2.5, INK, 500, 'start')
+for i, t in enumerate(('1. Kích thước tính bằng mét (m).',
+                       '2. Vỉa hè, biên cỏ đo từ sơ đồ hiện trạng,',
+                       ' cần đo thực địa trước khi thi công.',
+                       '3. Khu gỗ, thắng cố ăn vào sân 4 m,',
+                       ' lòng sân tại đây còn 26 m.',
+                       '4. Hướng mặt PTB và check-in 360 là đề xuất.',
+                       '5. Bàn ghế, dải bếp thắng cố: gợi ý.',
+                       '6. Ảnh A, B, C là phối cảnh minh họa.')):
+    text(315.2 if t[0] == ' ' else 312, y+4.7+4.1*i, t.strip(), 2.5, INK, 500, 'start')
 
-rect(349, y0, 63, 51, '#fff', '#9aa3b2', .25); rect(349, y0, 63, 6, NAVY); text(352, y0+3, 'THÔNG TIN BẢN VẼ', 3, '#fff', 700, 'start')
-for i, (k, v) in enumerate((('Tỷ lệ', '1:300'), ('Khổ giấy', 'A3 ngang'), ('Bản vẽ', 'MB-01'), ('Ngày', '22/12/2026'))):
-    y = y0+10+5.4*i
-    text(352, y, k, 2.8, DIM, 500, 'start'); text(409, y, v, 3.2, INK, 700, 'end'); line(352, y+2.7, 409, y+2.7, '#ccd2dc', .15)
-sx, sy = 352, y0+40
-text(352, sy-5, 'Thước tỷ lệ (m)', 2.6, DIM, 500, 'start')
-for i in range(3): rect(sx+i*5*K, sy, 5*K, 2, (INK, '#fff')[i % 2], INK, .25)
-for i in range(4): text(sx+i*5*K, sy+4.4, str(i*5), 2.6, INK, 700, 'start' if i == 0 else 'middle')
+rect(376, y0, 36, 51, '#fff', '#9aa3b2', .25); rect(376, y0, 36, 6, NAVY); text(379, y0+3, 'THÔNG TIN', 3, '#fff', 700, 'start')
+for i, (k, v) in enumerate((('Tỷ lệ', '1:300'), ('Khổ giấy', 'A3 ngang'), ('Bản vẽ', 'MB-01'), ('Cập nhật', 'Lần 2'), ('Ngày', '22/12/2026'))):
+    y = y0+10+5*i
+    text(379, y, k, 2.8, DIM, 500, 'start'); text(409.5, y, v, 2.8, INK, 700, 'end'); line(379, y+2.5, 409.5, y+2.5, '#ccd2dc', .15)
+sx, sy = 379, y0+42
+text(379, sy-3.2, 'Thước tỷ lệ (m)', 2.6, DIM, 500, 'start')
+for i in range(3): rect(sx+i*2.5*K, sy, 2.5*K, 2, (INK, '#fff')[i % 2], INK, .25)
+for i in range(4): text(sx+i*2.5*K, sy+4.4, fm(i*2.5), 2.6, INK, 700, 'start' if i == 0 else 'middle')
 a('</svg>')
 open(OUT, 'w').write('\n'.join(o))
