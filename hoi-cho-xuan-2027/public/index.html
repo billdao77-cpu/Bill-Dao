@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đăng ký gian hàng Hội chợ Xuân 2027</title>
+<meta name="description" content="Chọn gian trên sơ đồ, gửi hồ sơ đăng ký và tra cứu kết quả duyệt gian hàng Hội chợ Xuân - Chào năm mới 2027.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="hero">
+  <img class="dao" src="/canh-dao.svg" alt="">
+  <div class="chu">
+    <h1>Hội chợ Xuân - Chào năm mới 2027</h1>
+    <p class="cd">Hưng Yên bừng sáng kỷ nguyên mới</p>
+    <nav><a class="nut vang" href="#chon-gian">Đăng ký gian hàng</a><a class="nut vien" href="#tra-cuu">Tra cứu hồ sơ</a></nav>
+  </div>
+  <img class="canh" src="/canh-hoi-cho.svg" alt="Bình minh sau cổng tam quan, hai bên là các gian hàng Tết treo đèn lồng">
+</div>
+<main>
+  <section class="band tin"><dl id="thongTin"></dl></section>
+  <section class="band" id="chon-gian">
+    <h2>Chọn khu và gian hàng</h2>
+    <p id="moTaSoDo"></p>
+    <div class="chugiai"><span><i></i>Còn trống</span><span><i class="c"></i>Bạn đang chọn</span><span><i class="g"></i>Đã có đơn vị giữ</span></div>
+    <div class="khu" id="khu"></div>
+  </section>
+  <section class="band dk in" id="dang-ky">
+    <h2>Thông tin đăng ký</h2>
+    <p id="dong" hidden><strong>Hiện không nhận đăng ký mới.</strong> Bạn vẫn có thể tra cứu hồ sơ đã gửi ở bên dưới.</p>
+    <form id="form" novalidate>
+      <div class="luoi">
+        <h3>Đơn vị tham gia</h3>
+        <label class="ca">Tên đơn vị, cơ sở<input id="tenDonVi" name="tenDonVi" maxlength="160" autocomplete="organization"></label>
+        <label>Loại hình<select id="loaiHinh" name="loaiHinh"><option value="">Chọn loại hình</option></select></label>
+        <label>Mã số thuế <span class="mo">(nếu có)</span><input id="maSoThue" name="maSoThue" maxlength="20" inputmode="numeric"></label>
+        <label class="ca">Địa chỉ<input id="diaChi" name="diaChi" maxlength="240" autocomplete="street-address"></label>
+        <h3>Người liên hệ</h3>
+        <label class="ca">Họ và tên<input id="nguoiLienHe" name="nguoiLienHe" maxlength="100" autocomplete="name"></label>
+        <label>Điện thoại<input id="dienThoai" name="dienThoai" type="tel" maxlength="20" autocomplete="tel"></label>
+        <label>Email <span class="mo">(nếu có)</span><input id="email" name="email" type="email" maxlength="160" autocomplete="email"></label>
+        <h3>Gian hàng</h3>
+        <label>Khu<select id="chonKhu" name="khu"><option value="">Chọn khu</option></select></label>
+        <label>Số lượng gian<select id="soLuong" name="soLuong"></select></label>
+        <label class="ca">Sản phẩm, dịch vụ trưng bày<textarea id="sanPham" name="sanPham" maxlength="1000"></textarea></label>
+        <label>Tổng công suất điện, W <span class="mo">(để trống nếu chưa rõ)</span><input id="congSuat" name="congSuat" type="number" min="0" max="50000" inputmode="numeric"></label>
+        <label id="oAttp" hidden>Số giấy an toàn thực phẩm <span class="mo">(nếu có)</span><input id="giayAttp" name="giayAttp" maxlength="80"></label>
+        <label class="ca">Yêu cầu khác <span class="mo">(nếu có)</span><textarea id="yeuCau" name="yeuCau" maxlength="1000"></textarea></label>
+      </div>
+      <aside class="tom">
+        <h3>Gian bạn chọn</h3>
+        <div class="so" id="tomGian" aria-live="polite"></div>
+        <p id="tomPhi"></p>
+        <label class="dy"><input type="checkbox" id="dongY" name="dongY"><span>Tôi xác nhận thông tin là đúng và đồng ý để Ban Tổ chức sử dụng thông tin này để xét duyệt, liên hệ về gian hàng.</span></label>
+        <p class="loi" id="loiChung" role="alert"></p>
+        <button id="gui">Gửi đăng ký</button>
+      </aside>
+    </form>
+    <div class="phieu" id="phieu" tabindex="-1" hidden></div>
+  </section>
+  <section class="band tc" id="tra-cuu">
+    <h2>Tra cứu hồ sơ</h2>
+    <form id="formTc">
+      <label>Mã hồ sơ<input id="tcMa" name="ma" required placeholder="HY27-XXXXXXX" autocapitalize="characters" autocomplete="off"></label>
+      <label>Điện thoại đã đăng ký<input id="tcSdt" name="dienThoai" type="tel" required></label>
+      <button>Xem kết quả</button>
+    </form>
+    <p class="loi" id="loiTc" role="alert"></p>
+    <div class="phieu" id="phieuTc" hidden></div>
+  </section>
+</main>
+<footer class="band"><p id="lienHe"></p></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

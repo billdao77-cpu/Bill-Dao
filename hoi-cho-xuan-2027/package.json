@@ -1,0 +1,12 @@
+{
+  "name": "hoi-cho-xuan-2027",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Đăng ký gian hàng Hội chợ Xuân - Chào năm mới 2027",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  }
+}

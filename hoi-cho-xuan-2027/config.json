@@ -1,0 +1,22 @@
+{
+  "ten": "Hội chợ Xuân - Chào năm mới 2027",
+  "chuDe": "Hưng Yên bừng sáng kỷ nguyên mới",
+  "donViToChuc": null,
+  "thoiGian": null,
+  "diaDiem": null,
+  "dienThoai": null,
+  "email": null,
+  "moDangKy": true,
+  "hanDangKy": null,
+  "soDoDuKien": true,
+  "kichThuocGian": null,
+  "soGianToiDa": 4,
+  "khu": [
+    { "ma": "A", "ten": "Nông sản và OCOP", "moTa": "Nhãn, long nhãn, mật ong, gạo, chè sen, sản phẩm OCOP", "soGian": 24, "phi": null, "mau": "#2f7d3b" },
+    { "ma": "B", "ten": "Làng nghề thủ công", "moTa": "Mây tre, hương, đúc đồng, chạm bạc, dệt", "soGian": 16, "phi": null, "mau": "#8a5a12" },
+    { "ma": "C", "ten": "Ẩm thực", "moTa": "Món đặc sản, đồ uống, chế biến tại chỗ", "soGian": 20, "phi": null, "mau": "#c2410c", "thucPham": true },
+    { "ma": "D", "ten": "Hoa, cây cảnh, quà Tết", "moTa": "Đào, quất, hoa tươi, giỏ quà, đồ trang trí", "soGian": 16, "phi": null, "mau": "#c02463" },
+    { "ma": "E", "ten": "Du lịch và dịch vụ", "moTa": "Lữ hành, lưu trú, điểm đến, tư vấn", "soGian": 12, "phi": null, "mau": "#1d6fa5" },
+    { "ma": "F", "ten": "Thương mại, tiêu dùng", "moTa": "Thời trang, gia dụng, điện máy, doanh nghiệp", "soGian": 16, "phi": null, "mau": "#6d3fa0" }
+  ]
+}
